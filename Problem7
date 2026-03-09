@@ -1,0 +1,29 @@
+import java.util.*;
+
+public class AutoComplete {
+
+    static HashMap<String,Integer> queries = new HashMap<>();
+
+    static void addQuery(String q){
+        queries.put(q, queries.getOrDefault(q,0)+1);
+    }
+
+    static void search(String prefix){
+        System.out.println("Suggestions:");
+        for(String q: queries.keySet()){
+            if(q.startsWith(prefix)){
+                System.out.println(q + " (" + queries.get(q) + ")");
+            }
+        }
+    }
+
+    public static void main(String[] args){
+
+        addQuery("java tutorial");
+        addQuery("javascript");
+        addQuery("java download");
+        addQuery("java tutorial");
+
+        search("jav");
+    }
+}

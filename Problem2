@@ -1,0 +1,41 @@
+import java.util.*;
+
+public class FlashSale {
+
+    static HashMap<String, Integer> stock = new HashMap<>();
+    static Queue<Integer> waitingList = new LinkedList<>();
+
+    public static void main(String[] args) {
+
+        stock.put("IPHONE15_256GB", 100);
+
+        checkStock("IPHONE15_256GB");
+
+        purchaseItem("IPHONE15_256GB", 12345);
+        purchaseItem("IPHONE15_256GB", 67890);
+
+        for(int i=0;i<98;i++){
+            purchaseItem("IPHONE15_256GB", 20000+i);
+        }
+
+        purchaseItem("IPHONE15_256GB", 99999);
+    }
+
+    static void checkStock(String product){
+        System.out.println("Stock: " + stock.get(product));
+    }
+
+    static void purchaseItem(String product, int userId){
+
+        int s = stock.get(product);
+
+        if(s > 0){
+            stock.put(product, s-1);
+            System.out.println("User " + userId + " purchased. Remaining: " + (s-1));
+        }
+        else{
+            waitingList.add(userId);
+            System.out.println("User " + userId + " added to waiting list. Position: " + waitingList.size());
+        }
+    }
+}

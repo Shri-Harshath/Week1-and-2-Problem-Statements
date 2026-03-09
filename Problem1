@@ -1,0 +1,55 @@
+import java.util.*;
+
+public class UsernameCheck {
+
+    public static void main(String[] args) {
+
+        HashMap<String,Integer> users = new HashMap<>();
+        HashMap<String,Integer> attempts = new HashMap<>();
+
+        users.put("john_doe",1);
+        users.put("admin",2);
+
+        checkAvailability("john_doe", users, attempts);
+        checkAvailability("jane_smith", users, attempts);
+
+        suggest("john_doe", users);
+
+        System.out.println("Most attempted: " + getMostAttempted(attempts));
+    }
+
+    static void checkAvailability(String name, HashMap<String,Integer> users, HashMap<String,Integer> attempts){
+
+        attempts.put(name, attempts.getOrDefault(name,0)+1);
+
+        if(users.containsKey(name))
+            System.out.println(name + " → not available");
+        else
+            System.out.println(name + " → available");
+    }
+
+    static void suggest(String name, HashMap<String,Integer> users){
+
+        System.out.println("Suggestions:");
+        for(int i=1;i<=3;i++){
+            String s = name + i;
+            if(!users.containsKey(s))
+                System.out.println(s);
+        }
+    }
+
+    static String getMostAttempted(HashMap<String,Integer> attempts){
+
+        String maxUser = "";
+        int max = 0;
+
+        for(String s : attempts.keySet()){
+            if(attempts.get(s) > max){
+                max = attempts.get(s);
+                maxUser = s;
+            }
+        }
+
+        return maxUser + " (" + max + " attempts)";
+    }
+}

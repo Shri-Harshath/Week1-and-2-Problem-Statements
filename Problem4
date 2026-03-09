@@ -1,0 +1,47 @@
+import java.util.*;
+
+public class PlagiarismCheck {
+
+    static int N = 3;
+
+    static Set<String> getNGrams(String text) {
+        String[] words = text.split(" ");
+        Set<String> grams = new HashSet<>();
+
+        for (int i = 0; i <= words.length - N; i++) {
+            String g = words[i];
+            for (int j = 1; j < N; j++) {
+                g += " " + words[i + j];
+            }
+            grams.add(g);
+        }
+        return grams;
+    }
+
+    public static void main(String[] args) {
+
+        String doc1 = "java is a programming language used for software development";
+        String doc2 = "java is a programming language used for building applications";
+
+        Set<String> g1 = getNGrams(doc1);
+        Set<String> g2 = getNGrams(doc2);
+
+        int match = 0;
+
+        for (String g : g1) {
+            if (g2.contains(g)) {
+                match++;
+            }
+        }
+
+        double similarity = (match * 100.0) / g1.size();
+
+        System.out.println("Matching n-grams: " + match);
+        System.out.println("Similarity: " + similarity + "%");
+
+        if (similarity > 50)
+            System.out.println("PLAGIARISM DETECTED");
+        else
+            System.out.println("Low similarity");
+    }
+}

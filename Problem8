@@ -1,0 +1,39 @@
+import java.util.*;
+
+public class ParkingLot {
+
+    static String[] spots = new String[10];
+
+    static int hash(String plate){
+        return Math.abs(plate.hashCode()) % spots.length;
+    }
+
+    static void park(String plate){
+        int index = hash(plate);
+
+        while(spots[index]!=null){
+            index = (index+1) % spots.length;
+        }
+
+        spots[index] = plate;
+        System.out.println(plate + " parked at spot " + index);
+    }
+
+    static void exit(String plate){
+        for(int i=0;i<spots.length;i++){
+            if(plate.equals(spots[i])){
+                spots[i] = null;
+                System.out.println(plate + " exited from spot " + i);
+            }
+        }
+    }
+
+    public static void main(String[] args){
+
+        park("ABC123");
+        park("XYZ999");
+        park("AAA111");
+
+        exit("ABC123");
+    }
+}

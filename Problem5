@@ -1,0 +1,42 @@
+import java.util.*;
+
+public class WebAnalytics {
+
+    static HashMap<String, Integer> pageViews = new HashMap<>();
+    static HashMap<String, Set<String>> uniqueUsers = new HashMap<>();
+    static HashMap<String, Integer> sources = new HashMap<>();
+
+    static void processEvent(String url, String userId, String source) {
+
+        pageViews.put(url, pageViews.getOrDefault(url, 0) + 1);
+
+        uniqueUsers.putIfAbsent(url, new HashSet<>());
+        uniqueUsers.get(url).add(userId);
+
+        sources.put(source, sources.getOrDefault(source, 0) + 1);
+    }
+
+    static void getDashboard() {
+
+        System.out.println("Top Pages:");
+        for (String url : pageViews.keySet()) {
+            System.out.println(url + " - " + pageViews.get(url) +
+                    " views (" + uniqueUsers.get(url).size() + " unique)");
+        }
+
+        System.out.println("\nTraffic Sources:");
+        for (String s : sources.keySet()) {
+            System.out.println(s + ": " + sources.get(s));
+        }
+    }
+
+    public static void main(String[] args) {
+
+        processEvent("/article/breaking-news", "user_123", "google");
+        processEvent("/article/breaking-news", "user_456", "facebook");
+        processEvent("/sports/championship", "user_123", "direct");
+        processEvent("/article/breaking-news", "user_789", "google");
+
+        getDashboard();
+    }
+}
